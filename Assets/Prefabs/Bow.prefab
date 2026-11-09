@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8498320230031133370}
   - component: {fileID: 9087443086953832596}
   - component: {fileID: 8014871535366179893}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: limb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   m_Component:
   - component: {fileID: 812444178587535134}
   - component: {fileID: 2774856802089548545}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HandGrabInteractable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167,7 +167,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5987491374525478626}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Top End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 2837449838468173417}
   - component: {fileID: 5070647765746884496}
   - component: {fileID: 2924726366914672031}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: rope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,8 +284,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4835328785331029649}
-  m_Layer: 0
-  m_Name: MidPoint
+  m_Layer: 7
+  m_Name: Arrow Rest Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -316,7 +316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4139342886214581419}
   - component: {fileID: 9068926666641463406}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: String_LR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457,7 +457,7 @@ GameObject:
   - component: {fileID: 7225036083360234259}
   - component: {fileID: 7119699791917554989}
   - component: {fileID: 7730578866715045532}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: string1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543,7 +543,7 @@ GameObject:
   - component: {fileID: 1293622319358789577}
   - component: {fileID: 4224878311083774155}
   - component: {fileID: 607828122076198207}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ISDK_HandGrabInteraction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -637,7 +637,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3950246505964623487}
   - component: {fileID: 4354866014955180810}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HandGrabPose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -736,7 +736,8 @@ GameObject:
   - component: {fileID: 7155345894958813529}
   - component: {fileID: 8293545285558910738}
   - component: {fileID: 9185952487115853693}
-  m_Layer: 0
+  - component: {fileID: 3564710203952791268}
+  m_Layer: 7
   m_Name: Bow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -764,6 +765,7 @@ Transform:
   - {fileID: 812444178587535134}
   - {fileID: 1808032529704950673}
   - {fileID: 4835328785331029649}
+  - {fileID: 7547826915124883643}
   - {fileID: 4139342886214581419}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -852,7 +854,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stringTop: {fileID: 5987491374525478626}
   stringBottom: {fileID: 4592882141958617482}
-  nockRest: {fileID: 4835328785331029649}
+  nockRest: {fileID: 7547826915124883643}
   arrowRestPoint: {fileID: 4835328785331029649}
   stringLine: {fileID: 9068926666641463406}
   bowGrabbable: {fileID: 8293545285558910738}
@@ -862,6 +864,137 @@ MonoBehaviour:
   maxDraw: 0.6
   minDrawToFire: 0.1
   maxArrowSpeed: 30
+  bowAudio: {fileID: 3564710203952791268}
+  drawClip: {fileID: 8300000, guid: badf533d7b1b65241885155e02e1b1df, type: 3}
+  releaseClip: {fileID: 8300000, guid: 7bf767d30042d19429b7325865ba9c5b, type: 3}
+--- !u!82 &3564710203952791268
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7635085290560537956}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!1 &7792802189300021987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7547826915124883643}
+  m_Layer: 7
+  m_Name: Nock Rest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7547826915124883643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7792802189300021987}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0011, z: -0.00523}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4138428417870843074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8630333893483869791
 GameObject:
   m_ObjectHideFlags: 0
@@ -873,7 +1006,7 @@ GameObject:
   - component: {fileID: 7333766427150842012}
   - component: {fileID: 8921486197940326661}
   - component: {fileID: 283741914950652734}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: grip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -957,7 +1090,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7729683942404035349}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bow Ends
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -990,7 +1123,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4592882141958617482}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bottom End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1022,7 +1155,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1808032529704950673}
   - component: {fileID: 4293241595203651681}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HandGrabInteractable
   m_TagString: Untagged
   m_Icon: {fileID: 0}

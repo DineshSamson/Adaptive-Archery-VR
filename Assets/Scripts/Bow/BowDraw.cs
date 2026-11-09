@@ -22,6 +22,10 @@ public class BowDraw : MonoBehaviour
     Arrow arrow;
     bool drawing;
 
+    [Header("Audio")]
+    public AudioSource bowAudio;
+    public AudioClip drawClip, releaseClip;
+
     void Awake()
     {
         if (stringLine != null)
@@ -45,7 +49,8 @@ public class BowDraw : MonoBehaviour
         {
             Vector3 pull = Vector3.ClampMagnitude(pinchPos - nockRest.position, maxDraw);
             Vector3 pullPoint = nockRest.position + pull;
-            Vector3 aim = (arrowRestPoint.position - pullPoint).normalized;
+            //Vector3 aim = (arrowRestPoint.position - pullPoint).normalized;
+            Vector3 aim = nockRest.forward;
 
             // release check first, so nothing can block it
             if (!pinching || !tracked)
@@ -82,11 +87,21 @@ public class BowDraw : MonoBehaviour
             return;
         }
         drawing = true;
+        if (bowAudio != null && drawClip != null) 
+            bowAudio.PlayOneShot(drawClip);
     }
 
     void Release(float drawDistance, Vector3 aim)
     {
         drawing = false;
+
+        if (bowAudio != null)
+        {
+            bowAudio.Stop();                                   // cut the draw creak
+            if (releaseClip != null && drawDistance >= minDrawToFire)
+                bowAudio.PlayOneShot(releaseClip, Mathf.Lerp(0.4f, 1f, drawDistance / maxDraw));
+        }
+
         if (drawDistance < minDrawToFire) { Destroy(arrow.gameObject); }
         else arrow.Launch(aim * maxArrowSpeed * (drawDistance / maxDraw));
         arrow = null;
