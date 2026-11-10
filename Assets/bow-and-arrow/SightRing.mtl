@@ -1,0 +1,4 @@
+newmtl ring_dark
+Kd 0.12 0.12 0.12
+newmtl ring_yellow
+Kd 1.0 0.82 0.1
