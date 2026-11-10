@@ -186,7 +186,7 @@ public class RoundManager : MonoBehaviour
         target.SetMotion(right, slideAmplitude, level.speed);
 
         float wind = level.wind * (Random.value < 0.5f ? -1f : 1f);
-        ArrowTracker.Wind = right * wind;
+        Arrow.Wind = right * wind;
         hud.SetWind(wind);
     }
 

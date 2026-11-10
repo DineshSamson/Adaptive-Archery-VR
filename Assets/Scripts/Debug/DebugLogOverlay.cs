@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Shows the latest Console messages inside the headset (for builds where you cannot see the Unity Console).
-/// Shows lines from [Target], [ArrowTracker], [RoundManager], [ZeroDistanceFinder] plus all errors and exceptions.
+/// Shows lines from [Target], [Arrow], [RoundManager], [Arrow] plus all errors and exceptions.
 /// Temporary: remove it from the scene when you are done.
 /// </summary>
 public class DebugLogOverlay : MonoBehaviour
@@ -24,8 +24,8 @@ public class DebugLogOverlay : MonoBehaviour
 
     void OnLog(string message, string stackTrace, LogType type)
     {
-        bool ours = message.StartsWith("[Target]") || message.StartsWith("[ArrowTracker]")
-                 || message.StartsWith("[RoundManager]") || message.StartsWith("[ZeroDistanceFinder]");
+        bool ours = message.StartsWith("[Target]") || message.StartsWith("[Arrow]")
+                 || message.StartsWith("[RoundManager]") || message.StartsWith("[Arrow]");
         bool problem = type == LogType.Error || type == LogType.Exception || type == LogType.Assert;
         if (!ours && !problem) return;
 

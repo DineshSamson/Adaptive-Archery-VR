@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class Arrow : MonoBehaviour
 {
+    // ADDED: wind pushing every flying arrow sideways (set by RoundManager)
+    public static Vector3 Wind = Vector3.zero;
+
     public Transform tip;                          // child at the arrowhead
     public LayerMask hitMask = ~0;                 // layers the arrow can hit (not Player/Arrow)
     public ArrowHitType defaultHit = ArrowHitType.Stick;
@@ -45,6 +48,9 @@ public class Arrow : MonoBehaviour
 
         if (audioSrc != null && audioSrc.clip != null) audioSrc.Play();
         Destroy(gameObject, 20f);
+
+        Debug.Log("[Arrow] Launched");                   // ADDED
+        GameEvents.OnShotFired?.Invoke();                // ADDED
     }
 
     Vector3 TipWorld() => transform.TransformPoint(tipLocal);
@@ -57,6 +63,7 @@ public class Arrow : MonoBehaviour
         Vector3 tipStart = TipWorld();
 
         velocity += Physics.gravity * dt;           // gives the curved path
+        velocity += Wind * dt;                      // ADDED: wind
         Vector3 move = velocity * dt;
 
         if (Physics.Raycast(tipStart, move.normalized, out RaycastHit hit,
@@ -76,6 +83,19 @@ public class Arrow : MonoBehaviour
 
         var surface = hit.collider.GetComponentInParent<ArrowSurface>();
         ArrowHitType type = surface != null ? surface.hitType : defaultHit;
+
+        // ADDED: tell the scoring system what was hit
+        var target = hit.collider.GetComponentInParent<Target>();
+        Debug.Log($"[Arrow] Hit '{hit.collider.name}'" + (target != null ? " (Target)" : ""));
+        if (target != null)
+        {
+            type = ArrowHitType.Stick;              // arrows always stick into the target
+            target.RegisterHit(hit.point);
+        }
+        else
+        {
+            GameEvents.OnMiss?.Invoke();
+        }
 
         if (audioSrc != null) audioSrc.Stop();                              // stop whoosh
 

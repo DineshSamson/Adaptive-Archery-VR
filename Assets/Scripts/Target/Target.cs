@@ -1,9 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// Put this on the target object that has the face collider.
-/// Scores a hit from the distance between the contact point and the bullseye (10 = centre, 1 = outer ring).
-/// Works with normal colliders AND trigger colliders. Can also slide left/right (set by RoundManager).
+/// Put this on the target object (the one that holds the face collider, or its parent).
+/// The Arrow script calls RegisterHit() with the exact point where the arrow hit.
+/// Score = distance from that point to the bullseye (10 = centre, 1 = outer ring, 0 = blank margin).
+/// Can also slide left/right (set by RoundManager).
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class Target : MonoBehaviour
@@ -20,10 +21,6 @@ public class Target : MonoBehaviour
 
     [Tooltip("If above 0, use this world radius (metres) instead of calculating it")]
     public float radiusOverride = 0f;
-
-    [Header("Hit rules")]
-    [Tooltip("If on, only arrows that were detected as 'shot' can score")]
-    public bool requireFlying = false;
 
     [Header("Debug")]
     public bool debugLogs = true;
@@ -83,11 +80,24 @@ public class Target : MonoBehaviour
 
     public void ClearArrows()
     {
-        foreach (var a in GetComponentsInChildren<ArrowTracker>())
+        foreach (var a in GetComponentsInChildren<Arrow>())
             Destroy(a.gameObject);
     }
 
-    // ---------- physics ----------
+    // ---------- called by Arrow ----------
+
+    public void RegisterHit(Vector3 worldPoint)
+    {
+        if (!active) { Log("Hit ignored: no target is active right now"); return; }
+        if (locked) { Log("Hit ignored: this target was already scored"); return; }
+
+        locked = true;
+        int score = ScoreFor(worldPoint);
+        Log($"HIT: score {score}");
+        GameEvents.OnHit?.Invoke(score, Time.time - activatedAt);
+    }
+
+    // ---------- sliding ----------
 
     void FixedUpdate()
     {
@@ -95,44 +105,6 @@ public class Target : MonoBehaviour
         float omega = slideSpeed / slideAmplitude;
         float offset = Mathf.Sin((Time.time - slideStart) * omega) * slideAmplitude;
         rb.MovePosition(slideCenter + slideAxis * offset);
-    }
-
-    // Normal collider
-    void OnCollisionEnter(Collision c)
-    {
-        TryHit(c.collider, c.GetContact(0).point, "collision");
-    }
-
-    // Trigger collider
-    void OnTriggerEnter(Collider other)
-    {
-        var arrow = FindArrow(other);
-        Vector3 point = arrow != null ? arrow.TipPosition : other.transform.position;
-        TryHit(other, point, "trigger");
-    }
-
-    static ArrowTracker FindArrow(Collider col)
-    {
-        var a = col.GetComponentInParent<ArrowTracker>();
-        if (a == null && col.attachedRigidbody != null)
-            a = col.attachedRigidbody.GetComponent<ArrowTracker>();
-        return a;
-    }
-
-    void TryHit(Collider other, Vector3 point, string via)
-    {
-        if (!active) { Log($"Ignored ({via}) '{other.name}': no target is active right now"); return; }
-        if (locked) { Log($"Ignored ({via}) '{other.name}': this target was already scored"); return; }
-
-        var arrow = FindArrow(other);
-        if (arrow == null) { Log($"Ignored ({via}) '{other.name}': no ArrowTracker script on it or its parents"); return; }
-        if (requireFlying && !arrow.IsFlying) { Log($"Ignored ({via}): arrow was not detected as shot"); return; }
-
-        locked = true;
-        int score = ScoreFor(point);
-        Log($"HIT ({via}): score {score}");
-        arrow.StickTo(transform);
-        GameEvents.OnHit?.Invoke(score, Time.time - activatedAt);
     }
 
     int ScoreFor(Vector3 worldPoint)
