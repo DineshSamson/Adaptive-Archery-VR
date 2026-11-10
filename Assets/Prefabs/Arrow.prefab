@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8421671520939738105}
   - component: {fileID: 8523204321087505650}
   - component: {fileID: 2851705170169717163}
-  - component: {fileID: 1858848731473181675}
+  - component: {fileID: 8357943654271031576}
   m_Layer: 6
   m_Name: Arrow
   m_TagString: Untagged
@@ -108,7 +108,7 @@ MonoBehaviour:
     m_Bits: 311
   defaultHit: 1
   embedDepth: 0.08
-  bounceSpeedKeep: 0.25
+  bounceSpeedKeep: 0.1
   despawnAfterBounce: 6
   defaultStickClip: {fileID: 8300000, guid: 231bcad4692c17441920a544e2dd8072, type: 3}
   defaultBounceClip: {fileID: 8300000, guid: 231bcad4692c17441920a544e2dd8072, type: 3}
@@ -209,7 +209,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1858848731473181675
+--- !u!114 &8357943654271031576
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -218,9 +218,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1207669835880087483}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c2863b45e67c1e4b830671a7c44cc53, type: 3}
+  m_Script: {fileID: 11500000, guid: 361f90b643c0ac845a67baf0dfed4576, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  launchSpeed: 2
+  graceTime: 0.15
 --- !u!1 &1959919241999976208
 GameObject:
   m_ObjectHideFlags: 0

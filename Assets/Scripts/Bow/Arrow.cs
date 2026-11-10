@@ -45,8 +45,6 @@ public class Arrow : MonoBehaviour
 
         if (audioSrc != null && audioSrc.clip != null) audioSrc.Play();
         Destroy(gameObject, 20f);
-
-
     }
 
     Vector3 TipWorld() => transform.TransformPoint(tipLocal);
@@ -93,14 +91,6 @@ public class Arrow : MonoBehaviour
         else Bounce(hit, dir);
     }
 
-    //void Stick(RaycastHit hit, Vector3 dir)
-    //{
-    //    Vector3 tipOffset = transform.rotation * tipLocal;
-    //    ////transform.position = hit.point - tipOffset + dir * embedDepth;
-    //    transform.position = hit.point - dir * tipDistance + dir * embedDepth;
-    //    transform.SetParent(hit.collider.transform, true);
-    //}
-
     void Stick(RaycastHit hit, Vector3 dir)
     {
         transform.position = hit.point - dir * tipDistance + dir * embedDepth;
@@ -112,19 +102,6 @@ public class Arrow : MonoBehaviour
         bool uniform = Mathf.Abs(s.x - s.y) < 0.01f && Mathf.Abs(s.y - s.z) < 0.01f;
         if (uniform) transform.SetParent(anchor, true);   // skip parenting to skewed targets
     }
-
-    //void Bounce(RaycastHit hit, Vector3 dir)
-    //{
-    //    Vector3 tipOffset = transform.rotation * tipLocal;
-    //    transform.position = hit.point - tipOffset - dir * 0.02f;
-
-    //    foreach (var col in GetComponentsInChildren<Collider>()) col.enabled = true;
-    //    rb.isKinematic = false;
-    //    rb.useGravity = true;
-    //    rb.linearVelocity = Vector3.Reflect(velocity, hit.normal) * bounceSpeedKeep;  // rb.velocity on older Unity
-    //    rb.angularVelocity = Random.insideUnitSphere * 8f;
-    //    Destroy(gameObject, despawnAfterBounce);
-    //}
 
     void Bounce(RaycastHit hit, Vector3 dir)
     {
