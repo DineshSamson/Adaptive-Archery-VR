@@ -12,6 +12,17 @@ public class Hud : MonoBehaviour
     public TMP_Text messageText;
     public TMP_Text windText;
 
+    public TMP_Text log;
+
+    public static Hud instance;
+
+    private void Start()
+    {
+        instance = this;
+    }
+
+
+
     static void Set(TMP_Text t, string s) { if (t != null) t.text = s; }
 
     public void SetScore(int score) => Set(scoreText, $"Score: {score}");
@@ -28,5 +39,10 @@ public class Hud : MonoBehaviour
         if (Mathf.Abs(signedStrength) < 0.01f) Set(windText, "Wind: calm");
         else if (signedStrength > 0f) Set(windText, $"Wind: -> {signedStrength:0.0}");
         else Set(windText, $"Wind: <- {-signedStrength:0.0}");
+    }
+
+    public void SetText(string text)
+    {
+        Set(log, text);
     }
 }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -23,12 +24,24 @@ public class ArrowTracker : MonoBehaviour
     bool landed;
     float launchTime;
 
+    [Tooltip("Optional: the arrow tip. Used for scoring when the target collider is a trigger.")]
+    public Transform tip;
+
+    [Tooltip("Print what this script detects in the Console")]
+    public bool debugLogs = true;
+
     public bool IsFlying => flying && !landed;
+    public Vector3 TipPosition => tip != null ? tip.position : transform.position;
+
+    //public TMP_Text log;
+
+
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic; // stops tunnelling through the target
+        //log.text = "";
     }
 
     void FixedUpdate()
@@ -41,6 +54,14 @@ public class ArrowTracker : MonoBehaviour
             {
                 flying = true;
                 launchTime = Time.time;
+                if (debugLogs)
+                {
+                    Debug.Log("[ArrowTracker] Shot detected");// log.text = "[ArrowTracker] Shot detected";
+
+                    //Hud.set\ "[ArrowTracker] Shot detected");
+
+                    Hud.instance.SetText("[ArrowTracker] Shot detected");
+                }
                 GameEvents.OnShotFired?.Invoke();
             }
             return;
@@ -56,6 +77,16 @@ public class ArrowTracker : MonoBehaviour
         if (c.collider.GetComponentInParent<Target>() != null) return; // Target handles its own hits
 
         Freeze();
+        if (debugLogs)
+        {
+            Debug.Log($"[ArrowTracker] MISS: arrow hit '{c.collider.name}', which is not part of the Target object"); 
+            //log.text = $"[ArrowTracker] MISS: arrow hit '{c.collider.name}', which is not part of the Target object";
+
+            Hud.instance.SetText($"[ArrowTracker] MISS: arrow hit '{c.collider.name}', which is not part of the Target object");
+
+            //Set(log, $"[ArrowTracker] MISS: arrow hit '{c.collider.name}', which is not part of the Target object");
+        }
+            
         GameEvents.OnMiss?.Invoke();
     }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Put this on the target object that has the face collider.
 /// Scores a hit from the distance between the contact point and the bullseye (10 = centre, 1 = outer ring).
-/// Can also slide left/right (set by RoundManager).
+/// Works with normal colliders AND trigger colliders. Can also slide left/right (set by RoundManager).
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class Target : MonoBehaviour
@@ -20,6 +20,13 @@ public class Target : MonoBehaviour
 
     [Tooltip("If above 0, use this world radius (metres) instead of calculating it")]
     public float radiusOverride = 0f;
+
+    [Header("Hit rules")]
+    [Tooltip("If on, only arrows that were detected as 'shot' can score")]
+    public bool requireFlying = false;
+
+    [Header("Debug")]
+    public bool debugLogs = true;
 
     Rigidbody rb;
     float radius;
@@ -50,6 +57,7 @@ public class Target : MonoBehaviour
             Vector3 e = faceRenderer.bounds.extents;
             radius = Mathf.Max(e.x, e.y, e.z) * ringFraction; // flat disc: biggest extent = radius
         }
+        Log($"Ready. Scoring radius = {radius:0.00} m");
     }
 
     // ---------- called by RoundManager ----------
@@ -89,15 +97,40 @@ public class Target : MonoBehaviour
         rb.MovePosition(slideCenter + slideAxis * offset);
     }
 
+    // Normal collider
     void OnCollisionEnter(Collision c)
     {
-        if (!active || locked) return;
+        TryHit(c.collider, c.GetContact(0).point, "collision");
+    }
 
-        var arrow = c.collider.GetComponentInParent<ArrowTracker>();
-        if (arrow == null || !arrow.IsFlying) return;
+    // Trigger collider
+    void OnTriggerEnter(Collider other)
+    {
+        var arrow = FindArrow(other);
+        Vector3 point = arrow != null ? arrow.TipPosition : other.transform.position;
+        TryHit(other, point, "trigger");
+    }
+
+    static ArrowTracker FindArrow(Collider col)
+    {
+        var a = col.GetComponentInParent<ArrowTracker>();
+        if (a == null && col.attachedRigidbody != null)
+            a = col.attachedRigidbody.GetComponent<ArrowTracker>();
+        return a;
+    }
+
+    void TryHit(Collider other, Vector3 point, string via)
+    {
+        if (!active) { Log($"Ignored ({via}) '{other.name}': no target is active right now"); return; }
+        if (locked) { Log($"Ignored ({via}) '{other.name}': this target was already scored"); return; }
+
+        var arrow = FindArrow(other);
+        if (arrow == null) { Log($"Ignored ({via}) '{other.name}': no ArrowTracker script on it or its parents"); return; }
+        if (requireFlying && !arrow.IsFlying) { Log($"Ignored ({via}): arrow was not detected as shot"); return; }
 
         locked = true;
-        int score = ScoreFor(c.GetContact(0).point);
+        int score = ScoreFor(point);
+        Log($"HIT ({via}): score {score}");
         arrow.StickTo(transform);
         GameEvents.OnHit?.Invoke(score, Time.time - activatedAt);
     }
@@ -108,7 +141,13 @@ public class Target : MonoBehaviour
         Vector3 offset = worldPoint - transform.position;
         float dist = Vector3.ProjectOnPlane(offset, faceNormal).magnitude; // ignore depth
 
+        Log($"Distance from centre {dist:0.00} m, scoring radius {radius:0.00} m");
         if (dist > radius) return 0; // landed in the blank margin
         return Mathf.Clamp(10 - Mathf.FloorToInt(dist / radius * 10f), 1, 10);
+    }
+
+    void Log(string message)
+    {
+        if (debugLogs) Debug.Log("[Target] " + message);
     }
 }

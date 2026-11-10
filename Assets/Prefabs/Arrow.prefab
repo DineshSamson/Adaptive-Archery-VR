@@ -223,6 +223,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   launchSpeed: 2
   graceTime: 0.15
+  tip: {fileID: 5284680787221834819}
+  debugLogs: 1
 --- !u!1 &1959919241999976208
 GameObject:
   m_ObjectHideFlags: 0
