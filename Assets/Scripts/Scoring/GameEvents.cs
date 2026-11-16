@@ -6,9 +6,16 @@ using UnityEngine;
 /// </summary>
 public static class GameEvents
 {
+    // ---- gameplay ----
     public static Action OnShotFired;              // an arrow has been released
     public static Action<int, float> OnHit;        // score (1-10), reaction time in seconds
     public static Action OnMiss;                   // arrow landed somewhere that is not the target
+
+    // ---- tutorial (fired by your bow scripts, or by GameEventRelay) ----
+    public static Action OnBowGrabbed;             // player is holding the bow
+    public static Action OnBowReleased;            // player let go of the bow
+    public static Action OnArrowNocked;            // arrow is on the string
+    public static Action<float> OnBowDrawn;        // how far the string is pulled, 0..1
 
     // Clears old subscriptions when entering Play mode (safe if domain reload is disabled)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -17,5 +24,9 @@ public static class GameEvents
         OnShotFired = null;
         OnHit = null;
         OnMiss = null;
+        OnBowGrabbed = null;
+        OnBowReleased = null;
+        OnArrowNocked = null;
+        OnBowDrawn = null;
     }
 }

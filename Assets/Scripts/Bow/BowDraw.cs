@@ -44,6 +44,7 @@ public class BowDraw : MonoBehaviour
 
     Arrow arrow;
     bool drawing;
+    bool wasHeld;
     float lastDraw;          // last valid draw distance, used when the pinch opens
     Collider[] bowColliders;
 
@@ -66,6 +67,14 @@ public class BowDraw : MonoBehaviour
     void Update()
     {
         bool held = bowGrabbable != null && bowGrabbable.SelectingPointsCount > 0;
+
+        if (held != wasHeld)
+        {
+            wasHeld = held;
+            if (held) GameEvents.OnBowGrabbed?.Invoke();
+            else GameEvents.OnBowReleased?.Invoke();
+        }
+
         bool pinching = arrowHand.GetFingerIsPinching(HandFinger.Index);
         bool tracked = GetPinchPosition(out Vector3 pinchPos);
 
@@ -99,6 +108,8 @@ public class BowDraw : MonoBehaviour
         float draw = Mathf.Clamp(
             Vector3.Dot(pinchPos - nockRest.position, Back), 0f, maxDraw);
         lastDraw = draw;
+
+        GameEvents.OnBowDrawn?.Invoke(draw / maxDraw);
 
         Vector3 stringPoint = nockRest.position + Back * draw;   // string on the bow's centre line
         Vector3 arrowPoint = stringPoint + Offset;               // arrow sits beside the bow
@@ -183,6 +194,9 @@ public class BowDraw : MonoBehaviour
         }
 
         drawing = true;
+
+        GameEvents.OnArrowNocked?.Invoke();
+
         lastDraw = 0f;
         if (bowAudio != null && drawClip != null)
             bowAudio.PlayOneShot(drawClip);
@@ -221,6 +235,8 @@ public class BowDraw : MonoBehaviour
 
     void CancelDraw()
     {
+        GameEvents.OnBowDrawn?.Invoke(0f);
+
         drawing = false;
         if (bowAudio != null) bowAudio.Stop();
         if (arrow != null) Destroy(arrow.gameObject);

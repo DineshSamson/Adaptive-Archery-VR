@@ -199,7 +199,7 @@ public class RoundManager : MonoBehaviour
         float avgReaction = reactionTimes.Count > 0 ? sum / reactionTimes.Count : 0f;
 
         hud.SetWind(0);
-        hud.ShowMessage(
+        hud.ShowFinalScore(
             "SESSION COMPLETE\n" +
             $"Total score: {totalScore}\n" +
             $"Accuracy: {avgAccuracy * 100f:0}%\n" +
