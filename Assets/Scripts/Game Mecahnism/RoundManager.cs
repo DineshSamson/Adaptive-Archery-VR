@@ -126,6 +126,7 @@ public class RoundManager : MonoBehaviour
 
         ShowDebrief();
         running = false;
+        GameEvents.OnSessionComplete?.Invoke();
     }
 
     IEnumerator RunTarget(int number)
@@ -199,7 +200,7 @@ public class RoundManager : MonoBehaviour
         float avgReaction = reactionTimes.Count > 0 ? sum / reactionTimes.Count : 0f;
 
         hud.SetWind(0);
-        hud.ShowFinalScore(
+        hud.ShowMessage(
             "SESSION COMPLETE\n" +
             $"Total score: {totalScore}\n" +
             $"Accuracy: {avgAccuracy * 100f:0}%\n" +

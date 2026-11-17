@@ -24,7 +24,7 @@ public class Hud : MonoBehaviour
     {
         instance = this;
 
-        CommonMenu.SetActive(true);
+        //CommonMenu.SetActive(true);
     }
 
 

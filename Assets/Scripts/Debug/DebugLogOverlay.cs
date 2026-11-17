@@ -25,7 +25,7 @@ public class DebugLogOverlay : MonoBehaviour
     void OnLog(string message, string stackTrace, LogType type)
     {
         bool ours = message.StartsWith("[Target]") || message.StartsWith("[Arrow]")
-                 || message.StartsWith("[RoundManager]") || message.StartsWith("[Arrow]");
+                 || message.StartsWith("[RoundManager]") || message.StartsWith("[BowDraw]") || message.StartsWith("[BowHolder]") || message.StartsWith("[ControllerHider]") || message.StartsWith("[Tutorial]") || message.StartsWith("[Menu]");
         bool problem = type == LogType.Error || type == LogType.Exception || type == LogType.Assert;
         if (!ours && !problem) return;
 
