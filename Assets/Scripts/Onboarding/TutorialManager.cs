@@ -68,7 +68,7 @@ public class TutorialManager : MonoBehaviour
     public float hintDelay = 12f;
     [Tooltip("If the training was already completed once, allow the Back button at any step")]
     public bool allowBackAnytimeWhenCompleted = false;
-    [TextArea(1, 3)] public string finishedMessage = "Training complete!\nPress Back to return to the main menu.";
+    [TextArea(1, 3)] public string finishedMessage = "Training complete!\nPut the bow down (release the left grip), point at Back and pull the trigger.";
 
     public Step[] steps = DefaultSteps(true);   // true = controllers
 
@@ -261,6 +261,15 @@ public class TutorialManager : MonoBehaviour
         Exited?.Invoke();
     }
 
+    /// <summary>True while the tutorial panel is open.</summary>
+    public bool IsOpen => tutorialPanel != null && tutorialPanel.activeSelf;
+
+    /// <summary>Closes the tutorial at once (used by the Home button).</summary>
+    public void Abort()
+    {
+        ExitTutorial();
+    }
+
     void ExitTutorial()
     {
         StopAllCoroutines();
@@ -448,13 +457,14 @@ public class TutorialManager : MonoBehaviour
     {
         if (nextStepClip != null)
         {
-            sfxSource.PlayOneShot(nextStepClip, nextStepVolume);
+            sfxSource.PlayOneShot(nextStepClip, nextStepVolume * GameSettings.SfxVolume);
             yield return new WaitForSeconds(nextStepClip.length);
         }
 
         if (s.audioClip != null)
         {
             voiceSource.clip = s.audioClip;
+            voiceSource.volume = GameSettings.SfxVolume;
             voiceSource.Play();
             while (voiceSource.isPlaying) yield return null;
         }

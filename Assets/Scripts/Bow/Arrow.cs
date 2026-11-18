@@ -46,7 +46,11 @@ public class Arrow : MonoBehaviour
         velocity = launchVelocity;
         flying = true;
 
-        if (audioSrc != null && audioSrc.clip != null) audioSrc.Play();
+        if (audioSrc != null && audioSrc.clip != null)
+        {
+            audioSrc.volume = GameSettings.SfxVolume;
+            audioSrc.Play();
+        }
         Destroy(gameObject, 20f);
 
         Debug.Log("[Arrow] Launched");                   // ADDED
@@ -102,7 +106,7 @@ public class Arrow : MonoBehaviour
         AudioClip clip = (surface != null && surface.hitSound != null)
             ? surface.hitSound
             : (type == ArrowHitType.Stick ? defaultStickClip : defaultBounceClip);
-        if (clip != null) AudioSource.PlayClipAtPoint(clip, hit.point);
+        if (clip != null) AudioSource.PlayClipAtPoint(clip, hit.point, GameSettings.SfxVolume);
 
         Vector3 dir = velocity.normalized;
         transform.rotation = Quaternion.LookRotation(dir);   // exact angle of arrival

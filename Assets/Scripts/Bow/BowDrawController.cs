@@ -137,7 +137,7 @@ public class BowDrawController : MonoBehaviour
         }
         prevTriggerDown = triggerDown;
 
-        if (!drawing && held && triggerDown &&
+        if (!drawing && held && triggerDown && GameEvents.CanShoot &&
             Vector3.Distance(handPos, nockRest.position) < startDistance)
             StartDraw();
 
@@ -168,7 +168,7 @@ public class BowDrawController : MonoBehaviour
 
         GameEvents.OnBowDrawn?.Invoke(draw / maxDraw);                  // tutorial: 0..1
         if (drawHaptics > 0f)
-            OVRInput.SetControllerVibration(0.3f, drawHaptics * (draw / maxDraw), arrowHand);
+            GameSettings.Vibrate(0.3f, drawHaptics * (draw / maxDraw), arrowHand);
 
         PoseArrowAndString(draw);
     }
@@ -250,7 +250,7 @@ public class BowDrawController : MonoBehaviour
         Pulse(0.6f, 0.08f);
 
         if (bowAudio != null && drawClip != null)
-            bowAudio.PlayOneShot(drawClip);
+            bowAudio.PlayOneShot(drawClip, GameSettings.SfxVolume);
     }
 
     void Release(float drawDistance)
@@ -262,7 +262,7 @@ public class BowDrawController : MonoBehaviour
         {
             bowAudio.Stop();
             if (releaseClip != null && drawDistance >= minDrawToFire)
-                bowAudio.PlayOneShot(releaseClip, Mathf.Lerp(0.4f, 1f, drawDistance / maxDraw));
+                bowAudio.PlayOneShot(releaseClip, Mathf.Lerp(0.4f, 1f, drawDistance / maxDraw) * GameSettings.SfxVolume);
         }
 
         if (arrow != null)
@@ -321,14 +321,14 @@ public class BowDrawController : MonoBehaviour
     // ---- controller vibration ----
     void Pulse(float amplitude, float seconds)
     {
-        OVRInput.SetControllerVibration(1f, amplitude, arrowHand);
+        GameSettings.Vibrate(1f, amplitude, arrowHand);
         CancelInvoke(nameof(StopHaptics));
         Invoke(nameof(StopHaptics), seconds);
     }
 
     void StopHaptics()
     {
-        OVRInput.SetControllerVibration(0f, 0f, arrowHand);
+        GameSettings.Vibrate(0f, 0f, arrowHand);
     }
 
     // ---- setup checks and the "put the controller here" ball ----
@@ -362,7 +362,7 @@ public class BowDrawController : MonoBehaviour
     {
         if (nockHint == null) return;
 
-        bool show = held && !drawing;
+        bool show = held && !drawing && GameEvents.CanShoot;
         nockHint.SetActive(show);
         if (!show) return;
 

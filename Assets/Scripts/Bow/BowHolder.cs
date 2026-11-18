@@ -135,13 +135,13 @@ public class BowHolder : MonoBehaviour
 
     void Pulse()
     {
-        OVRInput.SetControllerVibration(1f, 0.5f, hand);
+        GameSettings.Vibrate(1f, 0.5f, hand);
         Invoke(nameof(StopPulse), 0.08f);
     }
 
     void StopPulse()
     {
-        OVRInput.SetControllerVibration(0f, 0f, hand);
+        GameSettings.Vibrate(0f, 0f, hand);
     }
 
     void Log(string message)

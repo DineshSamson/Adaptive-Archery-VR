@@ -22,6 +22,12 @@ public class Target : MonoBehaviour
     [Tooltip("If above 0, use this world radius (metres) instead of calculating it")]
     public float radiusOverride = 0f;
 
+    [Header("Light (used by the light round)")]
+    [Tooltip("Optional: your own glow object. If empty, a coloured disc is created behind the target.")]
+    public GameObject lightObject;
+    public Color lightOnColor = new Color(1f, 0.85f, 0f);
+    public Color lightOffColor = new Color(0.3f, 0.3f, 0.3f);
+
     [Header("Debug")]
     public bool debugLogs = true;
 
@@ -30,6 +36,8 @@ public class Target : MonoBehaviour
     bool active;
     bool locked;
     float activatedAt;
+    GameObject halo;
+    Renderer haloRenderer;
 
     // sliding
     Vector3 slideCenter;
@@ -69,6 +77,70 @@ public class Target : MonoBehaviour
 
     public void Lock() { locked = true; }
 
+    /// <summary>Makes the target ready to score again. Does not restart the sliding.</summary>
+    public void Rearm()
+    {
+        active = true;
+        locked = false;
+        activatedAt = Time.time;
+    }
+
+    /// <summary>Switches scoring off. An arrow that hits a switched-off target counts as a miss.</summary>
+    public void Deactivate()
+    {
+        active = false;
+    }
+
+    // ---------- light (light round) ----------
+
+    /// <summary>Shows the light: bright when on, dim when off.</summary>
+    public void SetLight(bool on)
+    {
+        if (lightObject != null) { lightObject.SetActive(on); return; }
+
+        if (halo == null) CreateHalo();
+        halo.SetActive(true);
+        haloRenderer.material.color = on ? lightOnColor : lightOffColor;
+        FollowHalo();
+    }
+
+    public void HideLight()
+    {
+        if (lightObject != null) lightObject.SetActive(false);
+        if (halo != null) halo.SetActive(false);
+    }
+
+    void CreateHalo()
+    {
+        halo = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        halo.name = "TargetLight";
+        var col = halo.GetComponent<Collider>();
+        col.enabled = false;
+        Destroy(col);
+        haloRenderer = halo.GetComponent<Renderer>();
+        halo.SetActive(false);
+    }
+
+    // a flat disc just behind the target, a little bigger than it, so it shows as a coloured ring
+    void FollowHalo()
+    {
+        Vector3 normal = transform.TransformDirection(faceAxisLocal).normalized;
+        float diameter = radius * 2f * 1.35f;
+        halo.transform.SetPositionAndRotation(transform.position - normal * 0.05f,
+                                              Quaternion.FromToRotation(Vector3.up, normal));
+        halo.transform.localScale = new Vector3(diameter, 0.01f, diameter);
+    }
+
+    void LateUpdate()
+    {
+        if (halo != null && halo.activeSelf) FollowHalo();
+    }
+
+    void OnDestroy()
+    {
+        if (halo != null) Destroy(halo);
+    }
+
     public void SetMotion(Vector3 axis, float amplitude, float speed)
     {
         slideCenter = transform.position;
@@ -88,7 +160,13 @@ public class Target : MonoBehaviour
 
     public void RegisterHit(Vector3 worldPoint)
     {
-        if (!active) { Log("Hit ignored: no target is active right now"); return; }
+        if (!active)
+        {
+            Log("Arrow hit a target that is switched off: counted as a miss");
+            GameEvents.OnWrongHit?.Invoke();
+            GameEvents.OnMiss?.Invoke();
+            return;
+        }
         if (locked) { Log("Hit ignored: this target was already scored"); return; }
 
         locked = true;

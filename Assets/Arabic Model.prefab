@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8220915794830159447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6180757701986639650}
+  m_Layer: 0
+  m_Name: Arabic Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6180757701986639650
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8220915794830159447}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.1469873, y: -2.1404924, z: 4.3446674}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1152486268825777229}
+  - {fileID: 5500916159296098128}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &609337639176065958
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6180757701986639650}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.1469873
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.1404924
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.8653326
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+      propertyPath: m_Name
+      value: lowpoly_egyptian_house_004
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+--- !u!4 &1152486268825777229 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1d1071bc33e51594583b9428781e30e6, type: 3}
+  m_PrefabInstance: {fileID: 609337639176065958}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5466691993225767099
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6180757701986639650}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.1469873
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.1404924
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.3446674
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+      propertyPath: m_Name
+      value: lowpoly_egyptian_house_003
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+--- !u!4 &5500916159296098128 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f604e357a0f35c24f98890773c5ec713, type: 3}
+  m_PrefabInstance: {fileID: 5466691993225767099}
+  m_PrefabAsset: {fileID: 0}
